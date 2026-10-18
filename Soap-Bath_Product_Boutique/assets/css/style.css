@@ -544,23 +544,69 @@ p:last-child {
   transform: scale(1);
 }
 
+/* Theme Toggle Button in Navbar */
+.navbar__actions [data-theme-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--clr-border);
+  background: transparent;
+  color: var(--clr-text);
+  box-sizing: border-box;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.navbar__actions [data-theme-toggle]:hover {
+  background-color: var(--clr-surface);
+  color: var(--clr-primary);
+  border-color: var(--clr-primary);
+}
+
 /* Direction Toggle */
 .navbar__dir-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
   color: var(--clr-text-secondary);
-  padding: 4px 10px;
+  padding: 0 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--clr-border);
+  background: transparent;
+  box-sizing: border-box;
   transition: all var(--duration-fast) var(--ease-out);
   letter-spacing: 0.05em;
   white-space: nowrap;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .navbar__dir-toggle:hover {
   background-color: var(--clr-surface);
   color: var(--clr-primary);
   border-color: var(--clr-primary);
+}
+
+/* Navbar CTA Button */
+.navbar__actions .btn,
+.navbar__actions .btn--sm {
+  height: 40px;
+  border-radius: var(--radius-pill);
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1;
 }
 
 /* Hamburger */
@@ -1635,16 +1681,53 @@ p:last-child {
 
 /* ── Testimonials ──────────────────────────────────────────────────────────── */
 .testimonial-card {
-  background: var(--clr-surface);
+  background: var(--clr-bg);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-lg);
   padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   transition: all var(--duration-normal) var(--ease-out);
 }
 
 .testimonial-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
+  border-color: var(--clr-border-strong);
+}
+
+.testimonial-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+  gap: var(--sp-2);
+}
+
+.testimonial-card__header .stars {
+  display: flex;
+  gap: 2px;
+}
+
+.testimonial-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--clr-primary);
+  font-weight: 500;
+  background: rgba(62, 92, 80, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.testimonial-card__badge svg {
+  color: var(--clr-primary);
+  flex-shrink: 0;
 }
 
 .testimonial-card__quote {
@@ -1652,29 +1735,33 @@ p:last-child {
 }
 
 .testimonial-card__quote svg {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   color: var(--clr-accent);
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 .testimonial-card__text {
-  font-size: var(--fs-body);
+  font-size: 1rem;
   color: var(--clr-text);
-  line-height: 1.7;
+  line-height: 1.65;
   margin-bottom: var(--sp-3);
   font-style: italic;
+  flex: 1;
 }
 
-.testimonial-card__author {
+.testimonial-card__footer {
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--clr-border);
+  margin-top: auto;
 }
 
 .testimonial-card__avatar {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radius-circle);
   background: var(--clr-primary);
   color: #fff;
@@ -1685,16 +1772,26 @@ p:last-child {
   font-size: var(--fs-small);
   flex-shrink: 0;
   object-fit: cover;
+  border: 2px solid rgba(62, 92, 80, 0.15);
+}
+
+.testimonial-card__meta {
+  display: flex;
+  flex-direction: column;
 }
 
 .testimonial-card__name {
   font-weight: var(--fw-semibold);
   font-size: var(--fs-small);
+  color: var(--clr-ink);
+  line-height: 1.3;
 }
 
 .testimonial-card__role {
   font-size: var(--fs-xs);
   color: var(--clr-text-secondary);
+  line-height: 1.3;
+  margin-top: 2px;
 }
 
 /* ── Trust Strip ───────────────────────────────────────────────────────────── */
@@ -1742,8 +1839,8 @@ p:last-child {
   content: '';
   position: absolute;
   top: 32px;
-  left: 15%;
-  right: 15%;
+  left: 12.5%;
+  right: 12.5%;
   height: 2px;
   background: var(--clr-border);
 }
@@ -1752,6 +1849,9 @@ p:last-child {
   text-align: center;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .process-step__icon {
@@ -1764,23 +1864,39 @@ p:last-child {
   align-items: center;
   justify-content: center;
   margin: 0 auto var(--sp-2);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.process-step:hover .process-step__icon {
+  transform: translateY(-4px);
+  border-color: var(--clr-accent);
+  box-shadow: 0 8px 24px rgba(var(--clr-primary-rgb), 0.18);
 }
 
 .process-step__icon svg {
   width: 28px;
   height: 28px;
   color: var(--clr-primary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.process-step:hover .process-step__icon svg {
+  color: var(--clr-accent);
 }
 
 .process-step__title {
   font-family: var(--ff-heading);
+  font-size: 1.375rem;
   font-weight: var(--fw-semibold);
-  margin-bottom: 4px;
+  margin-bottom: var(--sp-1);
 }
 
 .process-step__text {
   font-size: var(--fs-small);
   color: var(--clr-text-secondary);
+  line-height: 1.6;
+  max-width: 240px;
+  margin-inline: auto;
 }
 
 /* ── Timeline ──────────────────────────────────────────────────────────────── */
@@ -1932,9 +2048,36 @@ p:last-child {
   color: #fff;
 }
 
+.band--accent h1,
+.band--accent h2,
+.band--accent h3,
+.band--accent h4,
+.band--accent h5,
+.band--accent h6 {
+  color: #fff !important;
+}
+
+.band--accent p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
 .band--dark {
   background: var(--clr-ink);
   color: var(--clr-surface);
+}
+
+.band--dark h1,
+.band--dark h2,
+.band--dark h3,
+.band--dark h4,
+.band--dark h5,
+.band--dark h6 {
+  color: #fff !important;
+}
+
+.band--dark p {
+  color: var(--clr-surface);
+  opacity: 0.95;
 }
 
 .band--tinted {

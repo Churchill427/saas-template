@@ -10,11 +10,15 @@
 
   /* ========== SVG ICONS ========== */
   const ICONS = {
-    logo: `<svg viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 4C8 4 4 4 4 8v12c0 6 4 12 12 12s12-6 12-12" stroke="#FF4757" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-      <circle cx="16" cy="6" r="3" fill="#FFB020"/>
-      <text x="34" y="27" font-family="Outfit,sans-serif" font-weight="800" font-size="28" fill="currentColor">JUMP</text>
-    </svg>`,
+    logo: `<svg viewBox="0 0 150 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JUMP Trampoline Park">
+      <rect x="2" y="3" width="34" height="34" rx="9" fill="#1E3A8A"/>
+      <path d="M7 26 Q19 31 31 26" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M10 29v3M16 29v3M22 29v3M28 29v3" stroke="#FFB020" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="9" r="3.2" fill="#FFB020"/>
+      <path d="M19 13v6l-5 4M19 17l6 3M19 19l-2 5M19 19l5 5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="43" y="28" font-family="Outfit,sans-serif" font-weight="800" font-size="28" fill="currentColor">JUMP</text>
+      <text x="44" y="37" font-family="Inter,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.25" fill="#FF4757">TRAMPOLINE PARK</text>
+    </svg>`, 
     sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
     moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
     chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`,
@@ -137,6 +141,7 @@
         { label: 'Home Modern', href: 'home-modern.html' }
       ]},
       { label: 'Attractions', href: 'attractions.html' },
+      { label: 'Parties', href: 'parties.html' },
       { label: 'Pricing', href: 'pricing.html' },
       { label: 'About', href: 'about.html' },
       { label: 'Blog', href: 'blog.html' },
@@ -374,22 +379,23 @@
   /* ========== SCROLL REVEAL ========== */
   function initScrollReveal() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealSelector = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .icon-card, .stat-item, .journey-step, .glow-card';
     if (prefersReduced) {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+      document.querySelectorAll(revealSelector).forEach(el => el.classList.add('revealed'));
       return;
     }
 
     const isMobile = window.innerWidth <= 768;
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           // Stagger delay for siblings
           const parent = entry.target.parentElement;
           if (parent && parent.classList.contains('stagger')) {
-            const siblings = Array.from(parent.querySelectorAll('.reveal'));
+            const siblings = Array.from(parent.querySelectorAll(revealSelector));
             const index = siblings.indexOf(entry.target);
-            const delay = isMobile ? 0 : index * 80;
+            const delay = isMobile ? 0 : Math.min(index * 80, 500);
             setTimeout(() => {
               entry.target.classList.add('revealed');
             }, delay);
@@ -404,7 +410,7 @@
       rootMargin: '0px 0px -40px 0px'
     });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll(revealSelector).forEach(el => observer.observe(el));
   }
 
   /* ========== COUNTER ANIMATION ========== */
@@ -835,6 +841,101 @@
     });
   }
 
+  /* ========== SCROLL PROGRESS LINE ========== */
+  function initScrollProgressLine() {
+    const bar = document.querySelector('.scroll-progress-line');
+    if (!bar) return;
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* ========== FLOATING PARTICLES GENERATOR ========== */
+  function initParticles() {
+    const containers = document.querySelectorAll('.particles-container');
+    if (!containers.length) return;
+
+    const colors = ['particle--coral', 'particle--amber', 'particle--blue', 'particle--white'];
+    const sizes = ['particle--sm', 'particle--md', 'particle--lg'];
+
+    containers.forEach(container => {
+      if (container.children.length > 0) return;
+      const count = 16;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        const c = colors[Math.floor(Math.random() * colors.length)];
+        const s = sizes[Math.floor(Math.random() * sizes.length)];
+        p.className = `particle ${c} ${s}`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.bottom = `${Math.random() * 20}%`;
+        p.style.animationDelay = `${(Math.random() * 7).toFixed(2)}s`;
+        p.style.animationDuration = `${(6 + Math.random() * 6).toFixed(2)}s`;
+        container.appendChild(p);
+      }
+    });
+  }
+
+  /* ========== 3D TILT CARDS ========== */
+  function initTiltCards() {
+    const cards = document.querySelectorAll('.tilt-card, .glow-card');
+    if (!cards.length || window.innerWidth <= 768) return;
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ========== HERO PARALLAX ========== */
+  function initHeroParallax() {
+    const hero = document.querySelector('.hero--parallax');
+    if (!hero) return;
+    const bgImg = hero.querySelector('.hero-bg img');
+    const content = hero.querySelector('.hero-content');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        if (bgImg) bgImg.style.transform = `scale(1.1) translateY(${scrollY * 0.25}px)`;
+        if (content) content.style.transform = `translateY(${scrollY * 0.12}px)`;
+      }
+    }, { passive: true });
+  }
+
+  /* ========== MAGNETIC BUTTONS ========== */
+  function initMagneticButtons() {
+    if (window.innerWidth <= 768) return;
+    const btns = document.querySelectorAll('.btn-magnetic');
+    btns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
   /* ========== GLOBAL EXPOSE ========== */
   window.JUMPToggleTheme = toggleTheme;
   window.JUMPToggleRTL = toggleRTL;
@@ -867,6 +968,11 @@
       initDashboardSidebar();
       initSkeletonRemoval();
       initMarquee();
+      initScrollProgressLine();
+      initParticles();
+      initTiltCards();
+      initHeroParallax();
+      initMagneticButtons();
     });
   });
 
